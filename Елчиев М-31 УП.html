@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Потребности в HR-специалистах: контент-анализ объявлений о вакансиях — ЭОР</title>
+<meta name="description" content="Электронный образовательный ресурс по дисциплине «Управление персоналом». Контент-анализ 1 977 вакансий для HR-специалистов на hh.ru: роли, требования, навыки, зарплаты. Автор — Елчиев Аббас Паша оглы, группа М-31.">
+<meta name="author" content="Елчиев Аббас Паша оглы">
+<meta property="og:title" content="Потребности в HR-специалистах: контент-анализ вакансий">
+<meta property="og:description" content="Кого и с какими навыками ищут работодатели в 2026 году: исследование 1 977 вакансий hh.ru.">
+<meta property="og:type" content="article">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231A2233'/%3E%3Crect x='6' y='13' width='20' height='7' rx='2' fill='%23FFE14D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1A2233; --ink-2:#3A4457; --muted:#5B6475; --rule:#DDE1E8; --paper:#F4F6F9; --surface:#FFFFFF;
+  --law:#FFE14D; --hire:#9DD0FF; --dev:#8FE3B8; --soft:#FFA8CF; --tech:#CDB8FF; --terms:#FFC58F;
+  --bar:#1A2233; --bar-soft:#AEB6C4;
+  --wrap:1120px; --text:700px;
+  --r-s:6px; --r-m:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;font-family:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:var(--paper);font-size:18px;line-height:1.6;font-feature-settings:"tnum" 1;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #2F6BFF;outline-offset:2px;border-radius:4px}
+h1,h2,h3{line-height:1.12;margin:0;letter-spacing:-.015em}
+h2{font-size:clamp(30px,4.2vw,46px);font-weight:800;max-width:20ch}
+h3{font-size:22px;font-weight:700;margin-top:40px}
+p{margin:0 0 16px;max-width:var(--text)}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.muted{color:var(--muted)}
+.small{font-size:15px;line-height:1.5}
+mark,.hl{color:var(--ink);padding:.05em .25em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.c-law{background:var(--law)}.c-hire{background:var(--hire)}.c-dev{background:var(--dev)}.c-soft{background:var(--soft)}.c-tech{background:var(--tech)}.c-terms{background:var(--terms)}
+
+/* top nav */
+.top{position:sticky;top:0;z-index:20;background:rgba(244,246,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-weight:700;font-size:15px;white-space:nowrap;text-decoration:none}
+.brand span{background:var(--law);padding:1px 6px;border-radius:3px}
+.nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:14px;text-decoration:none;padding:6px 10px;border-radius:999px;white-space:nowrap;color:var(--ink-2)}
+.nav a:hover,.nav a.on{background:var(--surface);color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+.progress{position:absolute;left:0;bottom:-1px;height:3px;background:var(--ink);width:0}
+
+/* hero */
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.kicker{font-size:15px;color:var(--muted);margin-bottom:18px}
+.hero h1{font-size:clamp(36px,5.2vw,64px);font-weight:800;letter-spacing:-.025em;max-width:15ch}
+.hero .lead{font-size:20px;margin-top:24px;color:var(--ink-2)}
+.byline{margin-top:32px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:16px;max-width:520px;border-top:2px solid var(--ink);padding-top:16px}
+.byline dt{color:var(--muted)}
+.byline dd{margin:0;font-weight:600}
+.cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.btn{display:inline-block;font:inherit;font-size:16px;font-weight:600;padding:12px 20px;border-radius:999px;border:2px solid var(--ink);background:var(--ink);color:#fff;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{transform:translateY(-1px)}
+
+.ad{background:var(--surface);border-radius:var(--r-m);box-shadow:0 1px 0 var(--rule),0 20px 50px -30px rgba(26,34,51,.45);padding:28px;position:relative}
+.ad-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--muted);margin-bottom:10px}
+.ad h4{margin:0 0 4px;font-size:22px}
+.ad .pay{font-weight:700;margin-bottom:14px}
+.ad p{font-size:16px;line-height:1.75;margin:0 0 10px}
+.ad .hl{color:var(--ink);background:transparent;transition:background-color .5s ease}
+.ad.coded .hl.c-law{background:var(--law)}.ad.coded .hl.c-hire{background:var(--hire)}.ad.coded .hl.c-dev{background:var(--dev)}.ad.coded .hl.c-soft{background:var(--soft)}.ad.coded .hl.c-tech{background:var(--tech)}.ad.coded .hl.c-terms{background:var(--terms)}
+.ad-note{font-size:13px;color:var(--muted);margin-top:14px;border-top:1px dashed var(--rule);padding-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:18px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:22px;height:12px;border-radius:3px;display:inline-block}
+
+/* sections */
+section.s{padding:88px 0;border-top:1px solid var(--rule)}
+section.s.alt{background:var(--surface)}
+.s-head{display:grid;grid-template-columns:120px 1fr;gap:24px;margin-bottom:36px}
+.s-num{font-size:15px;color:var(--muted);padding-top:12px;border-top:2px solid var(--ink);align-self:start}
+.s-head p{margin-top:18px;font-size:19px;color:var(--ink-2)}
+.body{margin-left:144px}
+@media (max-width:900px){.s-head{grid-template-columns:1fr;gap:10px}.s-num{border-top:0;padding-top:0}.body{margin-left:0}}
+
+.takeaway{border-left:6px solid var(--ink);background:var(--surface);padding:18px 22px;border-radius:0 var(--r-s) var(--r-s) 0;margin:28px 0;max-width:760px}
+.alt .takeaway{background:var(--paper)}
+.takeaway b{display:block;margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:900px){.grid2,.grid3{grid-template-columns:1fr}.hero .wrap{grid-template-columns:1fr}}
+
+/* functions A–H */
+.otf{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.otf div{background:var(--paper);border-radius:var(--r-s);padding:14px 16px;font-size:15px;line-height:1.4;position:relative}
+.otf b{display:block;font-size:26px;margin-bottom:6px}
+.otf .hot{background:var(--ink);color:#fff}
+.otf .warm{background:#DCE2EC}
+@media (max-width:900px){.otf{grid-template-columns:1fr 1fr}}
+
+/* method steps */
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;grid-template-columns:repeat(6,1fr);gap:0;counter-reset:st}
+.steps li{position:relative;padding:44px 14px 0 0;font-size:15px;line-height:1.45;counter-increment:st}
+.steps li::before{content:counter(st);position:absolute;top:0;left:0;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.steps li::after{content:"";position:absolute;top:14px;left:36px;right:6px;height:2px;background:var(--rule)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font-size:16px;margin-bottom:4px}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr;gap:20px}.steps li::after{display:none}}
+
+.passport{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:40px 0 0;border-top:2px solid var(--ink)}
+.passport div{padding:18px 18px 18px 0}
+.passport b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.passport span{font-size:15px;color:var(--muted)}
+@media (max-width:700px){.passport{grid-template-columns:1fr 1fr}}
+
+.codebook{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.codebook div{border-radius:var(--r-s);padding:14px 16px;font-size:15px;line-height:1.45;background:var(--paper)}
+.codebook h4{margin:0 0 6px;font-size:16px;display:flex;align-items:center;gap:8px}
+.codebook h4 i{width:22px;height:12px;border-radius:3px}
+@media (max-width:900px){.codebook{grid-template-columns:1fr}}
+
+/* bar charts */
+.chart{margin:12px 0 8px}
+.chart figcaption{font-weight:700;font-size:17px;margin-bottom:4px}
+.chart .sub{font-size:14px;color:var(--muted);margin-bottom:14px}
+.row{display:grid;grid-template-columns:minmax(150px,34%) 1fr;gap:14px;align-items:center;padding:5px 0}
+.row .lab{font-size:15px;line-height:1.3}
+.track{position:relative;height:26px}
+.fill{height:100%;border-radius:4px;background:var(--bar);min-width:2px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.val{position:absolute;top:50%;transform:translateY(-50%);font-size:14px;font-weight:700;white-space:nowrap;padding-left:8px}
+.row.dim .fill{background:var(--bar-soft)}
+@media (max-width:600px){.row{grid-template-columns:1fr;gap:2px}}
+
+.stack{display:flex;height:26px;border-radius:4px;overflow:hidden}
+.stack span{height:100%}
+.keys{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin:10px 0 0}
+.keys i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 20px}
+.chip{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--rule);background:var(--surface);cursor:pointer;display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.chip i{width:14px;height:10px;border-radius:2px}
+.chip[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+#kw .fill{border-radius:3px}
+
+.hist{display:flex;align-items:flex-end;gap:8px;height:220px;margin-top:18px;border-bottom:2px solid var(--ink)}
+.hist div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.hist .b{width:100%;background:var(--bar);border-radius:4px 4px 0 0}
+.hist .b.peak{background:var(--law);box-shadow:inset 0 0 0 2px var(--ink)}
+.hist small{font-size:13px;font-weight:700;margin-bottom:4px}
+.hist-l{display:flex;gap:8px;font-size:13px;color:var(--muted);margin-top:6px}
+.hist-l span{flex:1;text-align:center}
+
+.ladder{display:flex;align-items:flex-end;gap:12px;height:230px;margin-top:20px}
+.ladder div{flex:1;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.ladder .b{background:var(--bar);border-radius:6px 6px 0 0;color:#fff;font-weight:700;font-size:15px;padding-top:8px}
+.ladder small{display:block;font-size:14px;color:var(--muted);margin-top:8px;line-height:1.3}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:20px}
+.stat{border-top:2px solid var(--ink);padding-top:12px}
+.stat b{font-size:34px;font-weight:800;letter-spacing:-.02em;display:block;line-height:1.1}
+.stat span{font-size:15px;color:var(--muted)}
+@media (max-width:700px){.stat-row{grid-template-columns:1fr}}
+
+/* portrait */
+.portrait{background:var(--surface);border-radius:var(--r-m);padding:32px;box-shadow:0 1px 0 var(--rule),0 30px 60px -40px rgba(26,34,51,.5);max-width:820px}
+.portrait h3{margin:0 0 6px;font-size:26px}
+.portrait p{font-size:17px;line-height:1.8}
+.theses{list-style:none;padding:0;margin:32px 0 0;display:grid;gap:14px;max-width:820px;counter-reset:t}
+.theses li{display:grid;grid-template-columns:44px 1fr;gap:14px;counter-increment:t;font-size:17px}
+.theses li::before{content:counter(t);font-weight:800;font-size:22px;border-top:2px solid var(--ink);padding-top:4px}
+
+/* exercise */
+.tool{background:var(--paper);border-radius:var(--r-m);padding:28px;max-width:880px}
+.pens{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pen{font:inherit;font-size:14px;font-weight:600;padding:8px 14px;border-radius:8px;border:2px solid transparent;cursor:pointer;color:var(--ink)}
+.pen[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.pen.erase{background:var(--surface);border:2px dashed var(--muted)}
+.pen.erase[aria-pressed="true"]{border-style:solid;border-color:var(--ink)}
+.task{background:var(--surface);border-radius:var(--r-s);padding:22px;font-size:17px;line-height:2}
+.task .t{cursor:pointer;border-bottom:2px dotted var(--muted);padding:2px 3px;border-radius:3px;background:none;font:inherit;color:inherit;line-height:inherit}
+.task .t:hover{border-bottom-color:var(--ink)}
+.task .t.ok{outline:2px solid #1F8A4C;outline-offset:1px}
+.task .t.bad{outline:2px solid #C62F3B;outline-offset:1px}
+.res{margin-top:16px;font-weight:600;min-height:1.6em}
+.tool .btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+
+.quiz{max-width:820px}
+.q{background:var(--paper);border-radius:var(--r-m);padding:22px 24px;margin-bottom:16px}
+.alt .q{background:var(--paper)}
+.q h4{margin:0 0 12px;font-size:18px;line-height:1.4}
+.q label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:8px;cursor:pointer;font-size:16px;line-height:1.4}
+.q label:hover{background:var(--surface)}
+.q input{margin-top:4px;accent-color:var(--ink)}
+.q .why{display:none;margin-top:10px;font-size:15px;padding:10px 12px;border-radius:8px;background:var(--surface)}
+.q.done .why{display:block}
+.q label.right{background:#DDF5E7}
+.q label.wrong{background:#FCE0E3}
+.score{font-size:20px;font-weight:700;margin-top:10px}
+
+.lim{list-style:none;padding:0;margin:0;max-width:760px}
+.lim li{padding:14px 0;border-bottom:1px solid var(--rule)}
+.lim b{display:block}
+
+.src{max-width:860px;padding-left:1.4em}
+.src li{margin-bottom:12px;font-size:16px;line-height:1.5}
+.src .tag{font-size:13px;color:var(--muted);display:block}
+
+footer{background:var(--ink);color:#E6EAF1;padding:48px 0;font-size:15px}
+footer a{color:#fff}
+footer .wrap{display:grid;grid-template-columns:2fr 1fr;gap:32px}
+@media (max-width:700px){footer .wrap{grid-template-columns:1fr}}
+.totop{position:fixed;right:18px;bottom:18px;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+.totop.show{opacity:1;pointer-events:auto}
+@media print{.top,.totop,.filters,.cta{display:none}section.s{break-inside:avoid-page}}
+
+/* ===== DARK + GLOW THEME ===== */
+:root{
+  --ink:#E9EDF7; --ink-2:#C3CBDB; --muted:#8E98AD; --rule:rgba(255,255,255,.09);
+  --paper:#0A0E1A; --surface:#121829; --dark:#0A0E1A;
+  --bar:#7FB8FF; --bar-soft:#3A4562;
+  --glow-b:0 0 24px rgba(127,184,255,.45);
+}
+body{background:
+  radial-gradient(900px 600px at 85% -5%,rgba(120,90,255,.22),transparent 60%),
+  radial-gradient(800px 500px at -10% 20%,rgba(60,170,255,.16),transparent 60%),
+  var(--paper);background-attachment:fixed}
+::selection{background:#FFE14D;color:#0A0E1A}
+mark,.ad.coded .hl,.pen,.task .t[class*="c-"]{color:#0A0E1A}
+mark,.ad.coded .hl{box-shadow:0 0 14px currentColor}
+mark.c-law,.ad.coded .hl.c-law{box-shadow:0 0 16px rgba(255,225,77,.55)}
+mark.c-hire,.ad.coded .hl.c-hire{box-shadow:0 0 16px rgba(157,208,255,.55)}
+mark.c-dev,.ad.coded .hl.c-dev{box-shadow:0 0 16px rgba(143,227,184,.55)}
+mark.c-soft,.ad.coded .hl.c-soft{box-shadow:0 0 16px rgba(255,168,207,.55)}
+mark.c-tech,.ad.coded .hl.c-tech{box-shadow:0 0 16px rgba(205,184,255,.55)}
+mark.c-terms,.ad.coded .hl.c-terms{box-shadow:0 0 16px rgba(255,197,143,.55)}
+
+.top{background:rgba(10,14,26,.72);border-bottom-color:var(--rule)}
+.brand span{color:#0A0E1A;box-shadow:0 0 14px rgba(255,225,77,.6)}
+.nav a:hover,.nav a.on{background:rgba(127,184,255,.12);box-shadow:inset 0 0 0 1px rgba(127,184,255,.35);color:#fff}
+.progress{background:linear-gradient(90deg,#7FB8FF,#B48CFF,#FF8FC8);box-shadow:0 0 12px #7FB8FF}
+
+.hero h1{background:linear-gradient(100deg,#FFFFFF 0%,#CFE3FF 45%,#C9B4FF 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 0 40px rgba(140,160,255,.25)}
+.byline{border-top-color:rgba(127,184,255,.6)}
+.btn{background:linear-gradient(135deg,#6FA8FF,#9C7BFF);border-color:transparent;color:#0A0E1A;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 8px 30px -6px rgba(120,130,255,.7);transition:transform .2s,box-shadow .2s}
+.btn:hover{box-shadow:0 0 0 1px rgba(255,255,255,.2),0 10px 40px -4px rgba(140,150,255,.95)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(127,184,255,.5);box-shadow:inset 0 0 18px rgba(127,184,255,.15)}
+
+.ad{background:linear-gradient(160deg,rgba(26,34,58,.95),rgba(16,21,38,.95));border:1px solid rgba(127,184,255,.25);box-shadow:0 0 0 1px rgba(255,255,255,.03),0 0 60px -10px rgba(110,140,255,.45),0 30px 80px -30px #000}
+.ad-note{border-top-color:var(--rule)}
+
+section.s{border-top-color:var(--rule)}
+section.s.alt{background:rgba(255,255,255,.025)}
+.s-num{border-top-color:#7FB8FF;color:#9FB0CC;text-shadow:0 0 10px rgba(127,184,255,.5)}
+h2{text-shadow:0 0 30px rgba(140,170,255,.22)}
+
+.takeaway,.alt .takeaway{background:linear-gradient(90deg,rgba(127,184,255,.10),rgba(127,184,255,.02));border-left-color:#7FB8FF;box-shadow:inset 0 0 0 1px rgba(127,184,255,.12)}
+.otf div{background:rgba(255,255,255,.04);border:1px solid var(--rule)}
+.otf .hot{background:linear-gradient(140deg,#2C4D8F,#4B3A9A);color:#fff;border-color:rgba(160,180,255,.5);box-shadow:0 0 26px -4px rgba(120,140,255,.6)}
+.otf .warm{background:rgba(127,184,255,.12);border-color:rgba(127,184,255,.25)}
+
+.steps li::before{background:linear-gradient(135deg,#6FA8FF,#9C7BFF);color:#0A0E1A;box-shadow:0 0 16px rgba(127,150,255,.7)}
+.steps li::after{background:linear-gradient(90deg,rgba(127,184,255,.6),rgba(127,184,255,.05))}
+.passport{border-top-color:#7FB8FF}
+.passport b,.stat b{color:#fff;text-shadow:0 0 22px rgba(127,184,255,.55)}
+.stat{border-top-color:#7FB8FF}
+.codebook div{background:rgba(255,255,255,.04);border:1px solid var(--rule)}
+.codebook h4 i,.legend i,.chip i{box-shadow:0 0 10px currentColor}
+
+.fill{background:linear-gradient(90deg,#5E8FFF,#7FB8FF);box-shadow:0 0 14px rgba(127,184,255,.55)}
+.row.dim .fill{background:#33405E;box-shadow:none}
+#kw .fill{box-shadow:0 0 12px rgba(255,255,255,.18)}
+.chip{background:rgba(255,255,255,.04);border-color:var(--rule)}
+.chip[aria-pressed="true"]{border-color:#7FB8FF;box-shadow:0 0 0 1px #7FB8FF,0 0 16px rgba(127,184,255,.4)}
+
+.hist{border-bottom-color:rgba(127,184,255,.6)}
+.hist .b{background:linear-gradient(180deg,#7FB8FF,#4A5FD0);box-shadow:0 0 14px rgba(127,184,255,.4)}
+.hist .b.peak{background:#FFE14D;box-shadow:0 0 24px rgba(255,225,77,.7)}
+.ladder .b{background:linear-gradient(180deg,#9C7BFF,#4A5FD0);color:#fff;box-shadow:0 0 20px rgba(140,120,255,.5)}
+
+.portrait{background:linear-gradient(160deg,rgba(26,34,58,.95),rgba(16,21,38,.95));border:1px solid rgba(180,140,255,.3);box-shadow:0 0 70px -15px rgba(150,110,255,.5)}
+.theses li::before{border-top-color:#7FB8FF;color:#9FC6FF;text-shadow:0 0 12px rgba(127,184,255,.7)}
+
+.tool,.q,.alt .q{background:rgba(255,255,255,.035);border:1px solid var(--rule)}
+.task{background:rgba(0,0,0,.25)}
+.task .t{border-bottom-color:#5B6886}
+.pen[aria-pressed="true"]{border-color:#fff;box-shadow:0 0 18px rgba(255,255,255,.35)}
+.pen.erase{background:transparent;color:var(--ink)}
+.q label:hover{background:rgba(255,255,255,.05)}
+.q .why{background:rgba(127,184,255,.08)}
+.q label.right{background:rgba(70,210,130,.18);box-shadow:inset 0 0 0 1px rgba(70,210,130,.5)}
+.q label.wrong{background:rgba(255,80,100,.15);box-shadow:inset 0 0 0 1px rgba(255,80,100,.45)}
+.task .t.ok{outline-color:#46D282}.task .t.bad{outline-color:#FF5A6E}
+
+footer{background:#060912;border-top:1px solid rgba(127,184,255,.2);color:#AEB8CC}
+.totop{background:linear-gradient(135deg,#6FA8FF,#9C7BFF);color:#0A0E1A;box-shadow:0 0 20px rgba(127,150,255,.6)}
+:focus-visible{outline-color:#FFE14D}
+</style>
+</head>
+<body>
+
+<header class="top" role="banner">
+  <div class="wrap">
+    <a class="brand" href="#top"><span>ЭОР</span> HR-вакансии</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#why">Вопрос</a>
+      <a href="#method">Метод</a>
+      <a href="#roles">Роли</a>
+      <a href="#exp">Опыт и формат</a>
+      <a href="#skills">Требования</a>
+      <a href="#pay">Зарплаты</a>
+      <a href="#portrait">Выводы</a>
+      <a href="#practice">Практикум</a>
+      <a href="#test">Тест</a>
+      <a href="#sources">Источники</a>
+    </nav>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="kicker">Электронный образовательный ресурс · дисциплина «Управление персоналом»</div>
+      <h1>Потребности в HR-специалистах: контент-анализ объявлений о вакансиях</h1>
+      <p class="lead">Что на самом деле нужно работодателям от специалистов по персоналу? Ответ записан в тысячах объявлений о работе. Мы разобрали 1 977 вакансий с hh.ru и посчитали, какие роли, знания, навыки и условия в них встречаются чаще всего.</p>
+      <dl class="byline">
+        <dt>Автор</dt><dd>Елчиев Аббас Паша оглы</dd>
+        <dt>Группа</dt><dd>М-31, НИУ МИЭТ</dd>
+        <dt>Тема</dt><dd>№ 19 из перечня тем ЭОР</dd>
+        <dt>Данные</dt><dd>hh.ru, вакансии 13.11–01.12.2026</dd>
+      </dl>
+      <div class="cta">
+        <a class="btn" href="#why">Начать изучение</a>
+        <a class="btn ghost" href="#practice">Сразу к практикуму</a>
+      </div>
+    </div>
+
+    <figure class="ad" id="heroAd" aria-label="Пример размеченного объявления о вакансии">
+      <div class="ad-head"><span>Вакансия · Казань</span><span>Опыт 1–3 года</span></div>
+      <h4>Менеджер по персоналу</h4>
+      <div class="pay">от 75 000 ₽ на руки</div>
+      <p>Обязанности: <span class="hl c-hire">подбор персонала</span>, проведение <span class="hl c-hire">собеседований</span>, <span class="hl c-dev">адаптация</span> новых сотрудников, ведение <span class="hl c-law">кадрового делопроизводства</span>.</p>
+      <p>Требования: знание <span class="hl c-law">ТК РФ</span>, уверенная работа в <span class="hl c-tech">1С:ЗУП</span> и <span class="hl c-tech">Excel</span>, <span class="hl c-soft">ответственность</span>, <span class="hl c-soft">коммуникабельность</span>.</p>
+      <p>Условия: <span class="hl c-terms">ДМС</span>, <span class="hl c-terms">обучение за счёт компании</span>.</p>
+      <div class="legend" aria-hidden="true">
+        <span><i class="c-law"></i>Право и кадровый учёт</span>
+        <span><i class="c-hire"></i>Подбор</span>
+        <span><i class="c-dev"></i>Развитие</span>
+        <span><i class="c-soft"></i>Личные качества</span>
+        <span><i class="c-tech"></i>Цифровые инструменты</span>
+        <span><i class="c-terms"></i>Условия и формальные требования</span>
+      </div>
+      <figcaption class="ad-note">Так выглядит контент-анализ: каждое упоминание в тексте относится к категории кодификатора, а затем подсчитывается. Объявление составлено из типичных формулировок выборки.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 1. WHY -->
+<section class="s alt" id="why">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 1</div>
+      <div>
+        <h2>Зачем изучать объявления о вакансиях</h2>
+        <p>Объявление — это сжатое описание того, какой работник нужен организации прямо сейчас. Учебник и профстандарт отвечают на вопрос «каким должен быть HR», а вакансии показывают, за что работодатель готов платить.</p>
+      </div>
+    </div>
+    <div class="body">
+      <p><b>Цель ресурса</b> — выяснить, какие HR-специалисты и с какими компетенциями востребованы на российском рынке труда, и научить вас самостоятельно проводить контент-анализ вакансий.</p>
+      <p><b>Задачи:</b> описать структуру спроса по ролям; выделить ключевые требования к знаниям, навыкам и личным качествам; сопоставить их с профессиональным стандартом; оценить уровень оплаты; сформулировать выводы для студентов, которые планируют карьеру в HR.</p>
+
+      <h3>Что такое работа HR по профстандарту</h3>
+      <p>Профессиональный стандарт 07.003 «Специалист по управлению персоналом» (приказ Минтруда России от 09.03.2022 № 109н) выделяет восемь обобщённых трудовых функций. Цвет показывает, насколько часто функцию прямо требуют в вакансиях нашей выборки: чем ярче плитка, тем востребованнее функция.</p>
+      <div class="otf" role="list">
+        <div class="hot" role="listitem"><b>A</b>Документационное обеспечение работы с персоналом</div>
+        <div class="hot" role="listitem"><b>B</b>Деятельность по обеспечению персоналом (подбор)</div>
+        <div class="warm" role="listitem"><b>C</b>Деятельность по оценке и аттестации персонала</div>
+        <div class="warm" role="listitem"><b>D</b>Деятельность по развитию персонала</div>
+        <div class="warm" role="listitem"><b>E</b>Организация труда и оплаты персонала</div>
+        <div role="listitem"><b>F</b>Организация корпоративной социальной политики</div>
+        <div role="listitem"><b>G</b>Операционное управление персоналом и подразделением</div>
+        <div role="listitem"><b>H</b>Стратегическое управление персоналом организации</div>
+      </div>
+      <p class="small muted" style="margin-top:12px">Яркие — функции, которые упоминаются в каждой третьей вакансии и чаще; голубые — в 10–35 % вакансий; тёмные — встречаются редко или только в вакансиях руководителей.</p>
+
+      <div class="takeaway"><b>Главный вопрос исследования</b>Совпадает ли «идеальный HR» из учебников и стандартов с тем, кого на самом деле ищут работодатели?</div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. METHOD -->
+<section class="s" id="method">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 2</div>
+      <div>
+        <h2>Метод: как устроен контент-анализ</h2>
+        <p>Контент-анализ — метод, который превращает тексты в числа. Исследователь заранее задаёт категории, находит их признаки в каждом тексте и считает, как часто они встречаются. Так субъективное чтение становится проверяемым измерением.</p>
+      </div>
+    </div>
+    <div class="body">
+      <ol class="steps">
+        <li><b>Совокупность</b>Все открытые HR-вакансии в России на hh.ru</li>
+        <li><b>Выборка</b>1 977 вакансий, найденных по названию должности</li>
+        <li><b>Единица анализа</b>Одно объявление: название, зарплата, опыт, текст</li>
+        <li><b>Кодификатор</b>6 категорий и 32 индикатора (слова и фразы)</li>
+        <li><b>Подсчёт</b>Доля вакансий, где встречается индикатор</li>
+        <li><b>Интерпретация</b>Сравнение с теорией и профстандартом</li>
+      </ol>
+
+      <div class="passport" aria-label="Паспорт исследования">
+        <div><b>5 909</b><span>HR-вакансий нашлось в России на 1 декабря 2026 года</span></div>
+        <div><b>1 977</b><span>вакансий вошли в выборку для анализа ролей, опыта и формата</span></div>
+        <div><b>1 508</b><span>вакансий с указанной зарплатой в рублях</span></div>
+        <div><b>0,76 %</b><span>доля HR-вакансий среди всех 780 799 вакансий hh.ru</span></div>
+      </div>
+
+      <h3>Кодификатор: шесть категорий</h3>
+      <p>Каждой категории соответствует свой цвет маркера. Тот же цвет используется в графиках ниже.</p>
+      <div class="codebook">
+        <div><h4><i class="c-law"></i>Право и кадровый учёт</h4>ТК РФ, кадровое делопроизводство, воинский учёт</div>
+        <div><h4><i class="c-hire"></i>Подбор</h4>собеседования, массовый подбор, обзвон, прямой поиск, бонусы за закрытые вакансии</div>
+        <div><h4><i class="c-dev"></i>Развитие и вовлечённость</h4>адаптация, обучение, оценка, корпоративная культура, KPI, мотивация, HR-бренд, HR-аналитика</div>
+        <div><h4><i class="c-soft"></i>Личные качества</h4>ответственность, многозадачность, коммуникабельность, грамотная речь, стрессоустойчивость, клиентоориентированность</div>
+        <div><h4><i class="c-tech"></i>Цифровые инструменты</h4>1С:ЗУП, Excel, ATS и CRM для рекрутинга, Битрикс24, КЭДО, нейросети</div>
+        <div><h4><i class="c-terms"></i>Условия и формальные требования</h4>высшее образование, английский язык, ДМС, обучение за счёт компании</div>
+      </div>
+      <div class="takeaway"><b>Формула показателя</b>Доля упоминаний = число вакансий, где встречается индикатор ÷ общее число HR-вакансий (5 909) × 100 %. Учитываются все словоформы: «собеседование», «собеседования», «собеседований».</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. ROLES -->
+<section class="s alt" id="roles">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 3</div>
+      <div>
+        <h2>Кого ищут: структура спроса по ролям</h2>
+        <p>Мы разнесли все 1 977 вакансий по шести группам по названию должности. Почти половина рынка — это подбор персонала.</p>
+      </div>
+    </div>
+    <div class="body">
+      <figure class="chart" id="chRoles">
+        <figcaption>Доля вакансий по HR-ролям</figcaption>
+        <div class="sub">% от 1 977 вакансий выборки</div>
+      </figure>
+
+      <div class="grid2" style="margin-top:28px">
+        <div class="takeaway" style="margin:0"><b>Рекрутинг — главная точка входа</b>44 % вакансий — подбор персонала. Это самый массовый HR-сегмент: компаниям постоянно нужны курьеры, продавцы, сборщики, и кто-то должен их нанимать.</div>
+        <div class="takeaway" style="margin:0"><b>Узких специализаций почти нет в названиях</b>Вакансий «C&amp;B-специалист», «HR-аналитик» или «менеджер по HR-бренду» единицы. Эти задачи чаще описаны внутри обязанностей менеджера по персоналу.</div>
+      </div>
+
+      <h3>Кто нанимает больше всех</h3>
+      <p>Спрос сильно сконцентрирован у сетевых компаний с массовым наймом. Один сервис доставки разместил почти каждую десятую HR-вакансию выборки.</p>
+      <figure class="chart" id="chEmp">
+        <figcaption>Крупнейшие работодатели в выборке</figcaption>
+        <div class="sub">число HR-вакансий; партнёры одного бренда объединены</div>
+      </figure>
+
+      <h3>География</h3>
+      <figure class="chart" id="chCity">
+        <figcaption>Города с наибольшим числом HR-вакансий</figcaption>
+        <div class="sub">число вакансий в выборке</div>
+      </figure>
+      <p class="small muted">Москва и Санкт-Петербург дают 33 % вакансий, остальные 67 % распределены по регионам. Работа в HR есть почти в каждом крупном городе.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. EXPERIENCE & FORMAT -->
+<section class="s" id="exp">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 4</div>
+      <div>
+        <h2>Опыт и формат работы</h2>
+        <p>Без опыта в HR взять могут, но почти только в подбор. Кадровое делопроизводство и руководящие позиции требуют стажа.</p>
+      </div>
+    </div>
+    <div class="body">
+      <figure class="chart" id="chExp">
+        <figcaption>Требуемый опыт по ролям</figcaption>
+        <div class="sub">% вакансий внутри каждой роли</div>
+        <div class="keys" id="expKeys"></div>
+      </figure>
+
+      <div class="stat-row">
+        <div class="stat"><b>20 %</b><span>всех HR-вакансий открыты для кандидатов без опыта</span></div>
+        <div class="stat"><b>33 %</b><span>вакансий рекрутеров не требуют опыта — больше, чем в любой другой роли</span></div>
+        <div class="stat"><b>2 %</b><span>вакансий кадровика доступны новичку: здесь нужен навык работы с документами</span></div>
+      </div>
+
+      <h3>Можно ли работать из дома</h3>
+      <figure class="chart" id="chRemote">
+        <figcaption>Доля удалённых вакансий по ролям</figcaption>
+        <div class="sub">% вакансий с форматом «удалённо»</div>
+      </figure>
+      <div class="takeaway"><b>Удалёнка — это про подбор</b>Каждая третья вакансия рекрутера удалённая: собеседования и звонки можно вести откуда угодно. Кадровик почти всегда работает в офисе — оригиналы документов и личные дела требуют присутствия.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SKILLS -->
+<section class="s alt" id="skills">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 5</div>
+      <div>
+        <h2>Что требуют в тексте вакансий</h2>
+        <p>Центральный результат контент-анализа: как часто в 5 909 объявлениях встречается каждый из 32 индикаторов. Выберите категорию, чтобы посмотреть её отдельно.</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="filters" role="group" aria-label="Фильтр категорий" id="kwFilters"></div>
+      <figure class="chart" id="kw">
+        <figcaption>Доля вакансий, где упоминается индикатор</figcaption>
+        <div class="sub">% от 5 909 HR-вакансий, поиск по тексту описания на hh.ru, 01.12.2026</div>
+      </figure>
+
+      <div class="grid3" style="margin-top:32px">
+        <div class="takeaway" style="margin:0"><b>Закон прежде всего</b>Трудовое законодательство упоминается в 55 % вакансий — чаще любого другого индикатора. Знание ТК РФ остаётся базовым требованием к HR.</div>
+        <div class="takeaway" style="margin:0"><b>Цифровизация отстаёт от трендов</b>Нейросети упоминаются в 2,5 % вакансий, HR-аналитика — в 7 %. Excel требуют в 7 раз чаще, чем умение работать с ИИ.</div>
+        <div class="takeaway" style="margin:0"><b>Личные качества — общий фон</b>Ответственность, многозадачность и коммуникабельность встречаются в 23–36 % вакансий. Они нужны везде, но не отличают одного кандидата от другого.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PAY -->
+<section class="s" id="pay">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 6</div>
+      <div>
+        <h2>Сколько платят HR-специалистам</h2>
+        <p>Медианная предлагаемая зарплата в выборке — 77 300 ₽ на руки. Половина вакансий предлагает от 60 000 до 100 000 ₽.</p>
+      </div>
+    </div>
+    <div class="body">
+      <figure class="chart">
+        <figcaption>Распределение предлагаемых зарплат</figcaption>
+        <div class="sub">число вакансий, ₽ на руки в месяц, n = 1 508</div>
+        <div class="hist" id="hist"></div>
+        <div class="hist-l" id="histL"></div>
+      </figure>
+
+      <div class="grid2" style="margin-top:40px">
+        <figure class="chart">
+          <figcaption>Медиана по опыту</figcaption>
+          <div class="sub">тыс. ₽ на руки</div>
+          <div class="ladder" id="ladder"></div>
+        </figure>
+        <figure class="chart" id="chReg">
+          <figcaption>Медиана по региону</figcaption>
+          <div class="sub">тыс. ₽ на руки</div>
+        </figure>
+      </div>
+
+      <figure class="chart" id="chPayRole" style="margin-top:36px">
+        <figcaption>Медианная зарплата по ролям</figcaption>
+        <div class="sub">тыс. ₽ на руки; в скобках — число вакансий с зарплатой</div>
+      </figure>
+
+      <div class="takeaway"><b>Как растёт доход</b>Первые 1–3 года опыта дают +31 % к стартовой зарплате, переход в 3–6 лет — ещё +28 %. Самый большой скачок — переход в бизнес-партнёры и руководители: их медиана почти вдвое выше средней по рынку.</div>
+      <p class="small muted">Методика: для вилки «от — до» берётся середина, для одной границы — она сама. Суммы «до вычета налогов» пересчитаны в «на руки» умножением на 0,87. Исключены вакансии в валюте, с почасовой оплатой и выбросы вне диапазона 15 000–1 500 000 ₽.</p>
+
+      <h3>Конкуренция за место</h3>
+      <p>hh.ru показывает, сколько откликов собрала вакансия. Это косвенная мера того, сколько кандидатов претендует на одно место.</p>
+      <figure class="chart" id="chResp">
+        <figcaption>Медианное число откликов на вакансию</figcaption>
+        <div class="sub">по ролям</div>
+      </figure>
+      <div class="takeaway"><b>Кадровиков не хватает</b>На вакансию специалиста по кадрам приходится в 3,7 раза меньше откликов, чем на вакансию HR бизнес-партнёра. Престижные роли переполнены кандидатами, а «бумажная» работа испытывает дефицит людей.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. PORTRAIT & CONCLUSIONS -->
+<section class="s alt" id="portrait">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 7</div>
+      <div>
+        <h2>Портрет востребованного HR-специалиста</h2>
+        <p>Если собрать самые частые индикаторы в одно объявление, получится типичная HR-вакансия 2026 года.</p>
+      </div>
+    </div>
+    <div class="body">
+      <article class="portrait">
+        <h3>Менеджер по подбору и работе с персоналом</h3>
+        <p class="muted small" style="margin-bottom:12px">Опыт 1–3 года · полный день · офис в регионе · 78 000 ₽ на руки</p>
+        <p>Ищем специалиста, который знает <mark class="c-law">ТК РФ</mark> и ведёт <mark class="c-law">кадровое делопроизводство</mark>, проводит <mark class="c-hire">собеседования</mark> и закрывает <mark class="c-hire">массовый подбор</mark>, отвечает за <mark class="c-dev">адаптацию</mark> новичков и <mark class="c-dev">корпоративную культуру</mark>. Работает в <mark class="c-tech">1С:ЗУП</mark> и <mark class="c-tech">Excel</mark>. Важны <mark class="c-soft">ответственность</mark>, <mark class="c-soft">многозадачность</mark> и <mark class="c-soft">коммуникабельность</mark>. Предпочтительно <mark class="c-terms">высшее образование</mark>. Предлагаем <mark class="c-terms">ДМС</mark>.</p>
+      </article>
+
+      <h3>Выводы</h3>
+      <ol class="theses">
+        <li><span><b>Рынок HR — это прежде всего подбор и кадровый учёт.</b> 69 % вакансий приходятся на рекрутеров и кадровиков, то есть на функции A и B профстандарта. Стратегическое управление персоналом (функция H) нужно лишь в 6 % вакансий — у HRD и руководителей отделов.</span></li>
+        <li><span><b>Юридическая грамотность — обязательный минимум.</b> ТК РФ упоминается в 55 % вакансий. Даже рекрутеру нужно понимать, как оформить нового сотрудника.</span></li>
+        <li><span><b>Цифровые навыки требуют точечно.</b> 1С:ЗУП и Excel — стандарт, а HR-аналитика и нейросети пока редкость. Для студента это возможность выделиться: такие навыки ещё не стали массовыми.</span></li>
+        <li><span><b>Вход в профессию открыт через рекрутинг.</b> Треть вакансий рекрутеров доступна без опыта, а каждая третья — удалённо. Затем путь ведёт к HR-generalist и бизнес-партнёру.</span></li>
+        <li><span><b>Деньги — за опыт и ответственность.</b> Медиана растёт с 60 000 ₽ без опыта до 100 000 ₽ при опыте 3–6 лет и до 135–144 тыс. ₽ у руководителей и HRBP. Москва платит на 52 % больше регионов.</span></li>
+      </ol>
+
+      <h3>Рекомендации студенту, который идёт в HR</h3>
+      <div class="grid3" style="margin-top:16px">
+        <div class="takeaway" style="margin:0"><b>Сейчас</b>Изучите ТК РФ в части оформления, отпусков и увольнений; освойте Excel на уровне сводных таблиц.</div>
+        <div class="takeaway" style="margin:0"><b>На стажировке</b>Начните с подбора: это самый доступный вход и лучшая школа коммуникации с людьми.</div>
+        <div class="takeaway" style="margin:0"><b>Для отрыва</b>Добавьте HR-аналитику и работу с нейросетями — их просят редко, но за них платят больше.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. PRACTICE -->
+<section class="s" id="practice">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 8</div>
+      <div>
+        <h2>Практикум: закодируйте вакансию сами</h2>
+        <p>Вы — исследователь. Выберите маркер нужной категории и нажмите на подчёркнутую фразу, чтобы отнести её к категории. Затем проверьте разметку.</p>
+      </div>
+    </div>
+    <div class="body">
+      <div class="tool">
+        <div class="pens" role="group" aria-label="Маркеры категорий" id="pens">
+          <button class="pen c-law" data-cat="law" aria-pressed="true">Право и учёт</button>
+          <button class="pen c-hire" data-cat="hire" aria-pressed="false">Подбор</button>
+          <button class="pen c-dev" data-cat="dev" aria-pressed="false">Развитие</button>
+          <button class="pen c-soft" data-cat="soft" aria-pressed="false">Личные качества</button>
+          <button class="pen c-tech" data-cat="tech" aria-pressed="false">Цифровые инструменты</button>
+          <button class="pen c-terms" data-cat="terms" aria-pressed="false">Условия</button>
+          <button class="pen erase" data-cat="" aria-pressed="false">Ластик</button>
+        </div>
+        <div class="task" id="task">
+          <b>Специалист по подбору персонала, сеть магазинов.</b>
+          Задачи: <button class="t" data-a="hire">массовый подбор</button> линейного персонала,
+          <button class="t" data-a="hire">телефонные интервью</button> с кандидатами, проведение
+          <button class="t" data-a="hire">собеседований</button>, <button class="t" data-a="dev">адаптация</button> новых сотрудников,
+          ведение <button class="t" data-a="law">кадрового делопроизводства</button> в соответствии с <button class="t" data-a="law">ТК РФ</button>.
+          Требования: уверенный пользователь <button class="t" data-a="tech">Excel</button> и <button class="t" data-a="tech">1С:ЗУП</button>,
+          <button class="t" data-a="soft">ответственность</button>, <button class="t" data-a="soft">коммуникабельность</button>,
+          <button class="t" data-a="soft">стрессоустойчивость</button>.
+          Условия: <button class="t" data-a="terms">ДМС</button>, <button class="t" data-a="terms">обучение за счёт компании</button>,
+          премия за выполнение <button class="t" data-a="dev">KPI</button>.
+        </div>
+        <div class="btns">
+          <button class="btn" id="check">Проверить разметку</button>
+          <button class="btn ghost" id="reset">Начать заново</button>
+        </div>
+        <div class="res" id="res" aria-live="polite"></div>
+      </div>
+      <p class="small muted" style="margin-top:14px">Подсказка: подумайте, к какой функции HR относится фраза. «KPI» — это инструмент оценки результата и мотивации, а не личное качество.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 9. TEST -->
+<section class="s alt" id="test">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 9</div>
+      <div>
+        <h2>Проверьте себя</h2>
+        <p>Восемь вопросов по материалам ресурса. После ответа появится пояснение.</p>
+      </div>
+    </div>
+    <div class="body quiz" id="quiz"></div>
+    <div class="body"><div class="score" id="score" aria-live="polite"></div></div>
+  </div>
+</section>
+
+<!-- 10. LIMITATIONS -->
+<section class="s" id="limits">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 10</div>
+      <div>
+        <h2>Ограничения исследования</h2>
+        <p>Честный исследователь всегда говорит, где его данные могут ошибаться.</p>
+      </div>
+    </div>
+    <div class="body">
+      <ul class="lim">
+        <li><b>Один источник.</b> Анализировались только вакансии hh.ru. Часть HR-вакансий публикуется на других площадках, в Telegram-каналах или закрывается через рекомендации.</li>
+        <li><b>Срез, а не динамика.</b> Данные отражают рынок на 1 декабря 2026 года. Сезонность (например, предновогодний массовый найм) может завышать долю рекрутинга.</li>
+        <li><b>Поиск по словам.</b> Индикатор засчитывается, если слово есть в тексте. Фраза «опыт в адаптации не обязателен» тоже будет учтена как упоминание адаптации.</li>
+        <li><b>Влияние крупных работодателей.</b> Один бренд дал почти 10 % выборки, что смещает оценки удалённого формата и зарплат рекрутеров.</li>
+        <li><b>Зарплата в объявлении ≠ фактическая.</b> Мы видим предложение работодателя, а не итоговый доход после премий и вычетов.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 11. SOURCES -->
+<section class="s alt" id="sources">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="s-num">Раздел 11</div>
+      <div>
+        <h2>Использованные источники</h2>
+        <p>Нормативные документы, учебники, методическая литература, аналитика рынка труда и первичные данные.</p>
+      </div>
+    </div>
+    <div class="body">
+      <ol class="src">
+        <li>Приказ Минтруда России от 09.03.2022 № 109н «Об утверждении профессионального стандарта „Специалист по управлению персоналом“». <a href="https://normativ.kontur.ru/document/1/421186-prikaz-mintruda-rf-ot-09-03-2022-n-109n" target="_blank" rel="noopener">normativ.kontur.ru</a><span class="tag">Нормативный документ — раздел 1</span></li>
+        <li>Трудовой кодекс Российской Федерации от 30.12.2001 № 197-ФЗ (ред. действующая). <a href="https://www.consultant.ru/document/cons_doc_LAW_34683/" target="_blank" rel="noopener">consultant.ru</a><span class="tag">Нормативный документ — разделы 5, 7</span></li>
+        <li>Управление персоналом организации: учебник / под ред. А. Я. Кибанова. — 4-е изд., перераб. и доп. — М.: ИНФРА-М, 2015. — 695 с. — (Высшее образование).<span class="tag">Учебник — разделы 1, 7</span></li>
+        <li>Armstrong M., Taylor S. Armstrong’s Handbook of Human Resource Management Practice. — 16th ed. — London: Kogan Page, 2023.<span class="tag">Учебник — разделы 1, 3</span></li>
+        <li>Krippendorff K. Content Analysis: An Introduction to Its Methodology. — 4th ed. — Thousand Oaks: SAGE Publications, 2018.<span class="tag">Методология контент-анализа — раздел 2</span></li>
+        <li>Осипова А. С. О необходимых компетенциях HR-аналитика // НИУ «Высшая школа экономики». <a href="https://publications.hse.ru/pubs/share/direct/362708095.pdf" target="_blank" rel="noopener">publications.hse.ru</a><span class="tag">Научная статья — раздел 5</span></li>
+        <li>10 главных российских HR-трендов — 2025 / Высшая школа бизнеса НИУ ВШЭ. — М.: Изд. дом ВШЭ, 2024. <a href="https://id.hse.ru/data/2025/02/28/1967522096/HR_trends_site.pdf" target="_blank" rel="noopener">id.hse.ru</a><span class="tag">Аналитический доклад — разделы 5, 7</span></li>
+        <li>Как меняется спрос бизнеса на HR-аналитику // hh.ru. <a href="https://hh.ru/article/30420" target="_blank" rel="noopener">hh.ru/article/30420</a><span class="tag">Исследование рынка труда — раздел 5</span></li>
+        <li>Спрос российских компаний на HR-специалистов со знанием автоматизации вырос за год почти в 3 раза // hh.ru. <a href="https://hh.ru/article/29562" target="_blank" rel="noopener">hh.ru/article/29562</a><span class="tag">Исследование рынка труда — раздел 5</span></li>
+        <li>2025 год запустил HRTech-трансформацию рынка труда: исследование Talantix (экосистема hh.ru) // vc.ru. <a href="https://vc.ru/hr/2657908-hrtech-transformatsiya-rynka-truda" target="_blank" rel="noopener">vc.ru</a><span class="tag">Отраслевая аналитика — раздел 5</span></li>
+        <li>Первичные данные: поиск вакансий hh.ru по России, профили HR-должностей; выгрузка автора 01.12.2026, 1 977 объявлений. <a href="https://hh.ru/search/vacancy?text=HR&amp;search_field=name&amp;area=113" target="_blank" rel="noopener">hh.ru/search/vacancy</a><span class="tag">Эмпирическая база — разделы 2–6</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <b>Потребности в HR-специалистах: контент-анализ объявлений о вакансиях</b><br>
+      Электронный образовательный ресурс по дисциплине «Управление персоналом».<br>
+      Автор: Елчиев Аббас Паша оглы, группа М-31, 2026.
+    </div>
+    <div>Материал создан в учебных целях. Данные о вакансиях принадлежат их работодателям и hh.ru.<br><a href="#top">Наверх</a></div>
+  </div>
+</footer>
+<a class="totop" href="#top" id="totop" aria-label="Наверх">↑</a>
+
+<noscript><p class="wrap">Для графиков, практикума и теста включите JavaScript.</p></noscript>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>n.toLocaleString('ru-RU');
+const pct=(a,b,d=0)=>(100*a/b).toFixed(d).replace('.',',');
+
+/* ---------- DATA (hh.ru, 01.12.2026) ---------- */
+const N_SAMPLE=1977, N_ALL=5909;
+const ROLES=[
+ ['Подбор (рекрутинг)',873],['Кадровое делопроизводство',499],['HR-generalist (менеджер по персоналу)',373],
+ ['Руководители HR (HRD, начальники отделов)',125],['Обучение и развитие',55],['HR бизнес-партнёры',52]];
+const EMP=[['Самокат (партнёры сервиса)',192],['Магнит',25],['Группа компаний M1',16],['Правительство Москвы',13],['Курьерская служба',12],['Канонфарма продакшн',11],['ПрофиМонстерс',11]];
+const CITY=[['Москва',497],['Санкт-Петербург',155],['Казань',68],['Екатеринбург',61],['Нижний Новгород',58],['Краснодар',37],['Новосибирск',35],['Уфа',35]];
+const EXP_KEYS=[['noExperience','Без опыта','#FFE14D'],['between1And3','1–3 года','#7FB8FF'],['between3And6','3–6 лет','#6B5BD6'],['moreThan6','Более 6 лет','#3A2F7A']];
+const EXP={
+ 'Подбор':{noExperience:289,between1And3:491,between3And6:87,moreThan6:6},
+ 'HR-generalist':{noExperience:81,between1And3:183,between3And6:99,moreThan6:10},
+ 'Обучение и развитие':{noExperience:9,between1And3:36,between3And6:9,moreThan6:1},
+ 'Кадры':{noExperience:12,between1And3:310,between3And6:161,moreThan6:16},
+ 'HR бизнес-партнёры':{noExperience:0,between1And3:11,between3And6:37,moreThan6:4},
+ 'Руководители HR':{noExperience:0,between1And3:23,between3And6:72,moreThan6:30}};
+const REMOTE=[['Подбор',293,873],['HR-generalist',79,373],['HR бизнес-партнёры',7,52],['Руководители HR',9,125],['Обучение и развитие',2,55],['Кадры',8,499]];
+const KW=[
+ ['Трудовое законодательство (ТК РФ)',3221,'law'],['Собеседования',2741,'hire'],['Ответственность',2102,'soft'],['Адаптация / онбординг',2037,'dev'],
+ ['Кадровое делопроизводство',1992,'law'],['Массовый подбор',1445,'hire'],['Многозадачность',1428,'soft'],['Обучение и развитие персонала',1406,'dev'],
+ ['Корпоративная культура',1376,'dev'],['Коммуникабельность',1364,'soft'],['Высшее образование',1275,'terms'],['1С:ЗУП',1249,'tech'],
+ ['Телефонные интервью / обзвон',1236,'hire'],['ДМС',1227,'terms'],['Excel / Google-таблицы',1112,'tech'],['KPI / метрики',937,'dev'],
+ ['Грамотная речь',897,'soft'],['ATS / CRM для рекрутинга',788,'tech'],['Воинский учёт',786,'law'],['Оценка персонала',708,'dev'],
+ ['Обучение за счёт компании',681,'terms'],['Система мотивации / C&B',636,'dev'],['Бонусы за закрытые вакансии',528,'hire'],['Стрессоустойчивость',478,'soft'],
+ ['HR-аналитика',439,'dev'],['HR-бренд',391,'dev'],['Прямой поиск / сорсинг',383,'hire'],['Битрикс24',219,'tech'],
+ ['Английский язык',214,'terms'],['Электронный кадровый документооборот (КЭДО)',194,'tech'],['Нейросети и ИИ',150,'tech'],['Клиентоориентированность',90,'soft']];
+const CATS=[['all','Все категории',''],['law','Право и учёт','var(--law)'],['hire','Подбор','var(--hire)'],['dev','Развитие','var(--dev)'],['soft','Личные качества','var(--soft)'],['tech','Цифровые инструменты','var(--tech)'],['terms','Условия','var(--terms)']];
+const HIST=[['до 40',39],['40–60',227],['60–80',526],['80–100',254],['100–150',358],['150–200',73],['200+',31]];
+const LADDER=[['Без опыта',60,364],['1–3 года',78.3,839],['3–6 лет',100,273],['Более 6 лет',100,32]];
+const REG=[['Москва',105.5,326],['Санкт-Петербург',93.6,108],['Регионы',69.6,1074]];
+const PAYROLE=[['HR бизнес-партнёры',143.5,15],['Руководители HR',135,58],['Подбор (рекрутинг)',78.3,743],['HR-generalist',74,280],['Обучение и развитие',73.2,31],['Кадровое делопроизводство',70,381]];
+const RESP=[['HR бизнес-партнёры',191],['HR-generalist',145],['Подбор',112],['Руководители HR',107],['Обучение и развитие',55],['Кадры',51]];
+
+/* ---------- helpers ---------- */
+function bars(host,rows,{max,label,color,dimFrom}={}){
+  const m=max||Math.max(...rows.map(r=>r.v));
+  rows.forEach((r,i)=>{
+    const row=document.createElement('div'); row.className='row'+(dimFrom!=null&&i>=dimFrom?' dim':'');
+    const w=Math.max(r.v/m*82,0.6);
+    row.innerHTML=`<div class="lab">${r.l}</div><div class="track"><div class="fill" style="width:0;${r.c?'background:'+r.c+';box-shadow:inset 0 0 0 1px rgba(26,34,51,.18)':''}"></div><span class="val">${r.t}</span></div>`;
+    host.appendChild(row);
+    const f=row.querySelector('.fill'), val=row.querySelector('.val');
+    f.dataset.w=w;
+    val.style.left=w+'%';
+  });
+}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('.fill').forEach(f=>f.style.width=(f.dataset.w||0)+'%');io.unobserve(e.target);}}),{threshold:.2});
+function grow(el){io.observe(el)}
+
+/* roles */
+bars($('#chRoles'),ROLES.map(([l,v])=>({l,v,t:pct(v,N_SAMPLE,1)+' % · '+fmt(v)})),{dimFrom:2}); grow($('#chRoles'));
+bars($('#chEmp'),EMP.map(([l,v])=>({l,v,t:fmt(v)})),{dimFrom:1}); grow($('#chEmp'));
+bars($('#chCity'),CITY.map(([l,v])=>({l,v,t:fmt(v)})),{dimFrom:2}); grow($('#chCity'));
+
+/* experience stacked */
+const ex=$('#chExp');
+Object.entries(EXP).forEach(([role,o])=>{
+  const tot=Object.values(o).reduce((a,b)=>a+b,0);
+  const row=document.createElement('div'); row.className='row';
+  const segs=EXP_KEYS.map(([k,,c])=>{const p=100*o[k]/tot; return p?`<span style="width:${p}%;background:${c}" title="${pct(o[k],tot)} %"></span>`:''}).join('');
+  row.innerHTML=`<div class="lab">${role}<br><span class="muted small">без опыта: ${pct(o.noExperience,tot)} %</span></div><div class="stack" role="img" aria-label="${role}: ${EXP_KEYS.map(([k,n])=>n+' '+pct(o[k],tot)+' %').join(', ')}">${segs}</div>`;
+  ex.appendChild(row);
+});
+$('#expKeys').innerHTML=EXP_KEYS.map(([,n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('');
+
+bars($('#chRemote'),REMOTE.map(([l,a,b])=>({l,v:100*a/b,t:pct(a,b)+' %'})),{max:100,dimFrom:1}); grow($('#chRemote'));
+
+/* keywords with filter */
+const kwHost=$('#kw'), fHost=$('#kwFilters');
+function drawKW(cat){
+  kwHost.querySelectorAll('.row').forEach(r=>r.remove());
+  const rows=KW.filter(k=>cat==='all'||k[2]===cat).map(([l,v,c])=>({l,v,t:pct(v,N_ALL,1)+' %',c:`var(--${c})`}));
+  bars(kwHost,rows,{max:KW[0][1]});
+  kwHost.querySelectorAll('.fill').forEach(f=>{f.style.width=f.dataset.w+'%'});
+}
+CATS.forEach(([k,n,c],i)=>{
+  const b=document.createElement('button'); b.className='chip'; b.setAttribute('aria-pressed',i===0);
+  b.innerHTML=(c?`<i style="background:${c}"></i>`:'')+n;
+  b.onclick=()=>{fHost.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');drawKW(k)};
+  fHost.appendChild(b);
+});
+drawKW('all');
+kwHost.querySelectorAll('.fill').forEach(f=>f.style.width='0');
+grow(kwHost);
+
+/* histogram */
+const hm=Math.max(...HIST.map(h=>h[1]));
+$('#hist').innerHTML=HIST.map(([l,v])=>`<div><small>${v}</small><span class="b${v===hm?' peak':''}" style="height:${v/hm*88}%" title="${l} тыс. ₽: ${v}"></span></div>`).join('');
+$('#histL').innerHTML=HIST.map(([l])=>`<span>${l}</span>`).join('');
+/* ladder */
+$('#ladder').innerHTML=LADDER.map(([l,v,n])=>`<div><span class="b" style="height:${v/110*100}%">${String(v).replace('.',',')}</span><small>${l}<br>n = ${n}</small></div>`).join('');
+bars($('#chReg'),REG.map(([l,v,n])=>({l,v,t:String(v).replace('.',',')})),{max:150,dimFrom:1}); grow($('#chReg'));
+bars($('#chPayRole'),PAYROLE.map(([l,v,n])=>({l:`${l} <span class="muted">(${n})</span>`,v,t:String(v).replace('.',',')})),{dimFrom:2}); grow($('#chPayRole'));
+bars($('#chResp'),RESP.map(([l,v])=>({l,v,t:v})),{dimFrom:1}); grow($('#chResp'));
+
+/* hero highlight animation */
+const ad=$('#heroAd');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(reduce){ad.classList.add('coded')} else {
+  const hs=[...ad.querySelectorAll('.hl')];
+  hs.forEach((h,i)=>h.style.transitionDelay=(0.5+i*0.18)+'s');
+  setTimeout(()=>ad.classList.add('coded'),100);
+}
+
+/* exercise */
+let pen='law';
+$$('#pens .pen').forEach(p=>p.onclick=()=>{$$('#pens .pen').forEach(x=>x.setAttribute('aria-pressed','false'));p.setAttribute('aria-pressed','true');pen=p.dataset.cat});
+const toks=$$('#task .t');
+toks.forEach(t=>t.onclick=()=>{t.className='t'+(pen?' c-'+pen:'');t.dataset.v=pen;$('#res').textContent=''});
+$('#check').onclick=()=>{
+  let ok=0;
+  toks.forEach(t=>{const good=t.dataset.v===t.dataset.a; if(good) ok++; t.classList.remove('ok','bad'); t.classList.add(good?'ok':'bad')});
+  const msg= ok===toks.length?'Отлично! Все фразы закодированы верно — вы провели настоящий контент-анализ.':
+    ok>=10?`Верно ${ok} из ${toks.length}. Красная рамка — фразы, которые стоит перепроверить.`:
+    `Верно ${ok} из ${toks.length}. Перечитайте кодификатор в разделе 2 и попробуйте ещё раз.`;
+  $('#res').textContent=msg;
+};
+$('#reset').onclick=()=>{toks.forEach(t=>{t.className='t';delete t.dataset.v});$('#res').textContent=''};
+
+/* quiz */
+const QZ=[
+ ['Что такое контент-анализ?',['Опрос работодателей о требованиях к кандидатам','Метод количественного анализа текстов по заранее заданным категориям','Оценка кандидата по результатам собеседования','Анализ отзывов сотрудников о компании'],1,'Контент-анализ превращает тексты в числа: исследователь задаёт кодификатор, находит индикаторы и считает их частоту.'],
+ ['Какая HR-роль занимает наибольшую долю вакансий в выборке?',['Кадровое делопроизводство','HR бизнес-партнёр','Подбор персонала (рекрутинг)','Обучение и развитие'],2,'44 % вакансий — подбор персонала. Это самый массовый сегмент рынка HR.'],
+ ['Какой индикатор чаще всего встречается в текстах HR-вакансий?',['Нейросети и ИИ','Английский язык','Знание трудового законодательства (ТК РФ)','HR-бренд'],2,'ТК РФ упоминается в 55 % вакансий — это базовое требование к любому HR-специалисту.'],
+ ['Каким нормативным документом определены трудовые функции специалиста по управлению персоналом?',['Приказом Минтруда России № 109н (профстандарт 07.003)','Гражданским кодексом РФ','Федеральным законом о персональных данных','Уставом организации'],0,'Профстандарт «Специалист по управлению персоналом» утверждён приказом Минтруда от 09.03.2022 № 109н и содержит восемь обобщённых трудовых функций.'],
+ ['В какой роли новичку без опыта проще всего найти работу?',['Руководитель HR','Специалист по кадрам','Рекрутер','HR бизнес-партнёр'],2,'33 % вакансий рекрутеров не требуют опыта. У кадровиков таких лишь 2 %, у руководителей и HRBP — 0 %.'],
+ ['Почему вакансии кадровиков почти никогда не бывают удалёнными?',['Кадровикам запрещено работать из дома по закону','Работа с оригиналами документов и личными делами требует присутствия в офисе','Кадровики получают слишком маленькую зарплату','В кадровой работе не используют компьютеры'],1,'Удалённо работает лишь 2 % кадровиков: бумажные документы, подписи и личные дела привязывают их к офису.'],
+ ['Как изменяется медианная зарплата HR при переходе от «без опыта» к «3–6 лет»?',['Не меняется','Растёт примерно с 60 до 100 тыс. ₽','Снижается','Растёт в 5 раз'],1,'Медиана: 60 тыс. ₽ без опыта, 78 тыс. ₽ при опыте 1–3 года и 100 тыс. ₽ при опыте 3–6 лет.'],
+ ['Какое ограничение контент-анализа по ключевым словам названо в ресурсе?',['Нельзя посчитать долю вакансий','Упоминание засчитывается даже в отрицательном контексте («не обязательно»)','Анализировать можно только тексты на английском','Метод требует опроса каждого работодателя'],1,'Поиск по словам не различает контекст, поэтому результаты нужно интерпретировать осторожно.']
+];
+const qh=$('#quiz'); let answered=0, right=0;
+QZ.forEach(([q,opts,a,why],i)=>{
+  const d=document.createElement('div'); d.className='q';
+  d.innerHTML=`<h4>${i+1}. ${q}</h4>`+opts.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"> <span>${o}</span></label>`).join('')+`<div class="why">${why}</div>`;
+  d.addEventListener('change',e=>{
+    if(d.classList.contains('done')) return;
+    const v=+e.target.value; d.classList.add('done'); answered++;
+    d.querySelectorAll('input').forEach(x=>x.disabled=true);
+    const labels=d.querySelectorAll('label'); labels[a].classList.add('right');
+    if(v===a) right++; else labels[v].classList.add('wrong');
+    if(answered===QZ.length){
+      $('#score').textContent=`Результат: ${right} из ${QZ.length}. `+(right>=7?'Отлично, вы уверенно владеете темой.':right>=5?'Хорошо, но некоторые разделы стоит перечитать.':'Рекомендуем ещё раз пройти разделы 3–6.');
+    }
+  });
+  qh.appendChild(d);
+});
+
+/* nav, progress */
+const secs=$$('main section[id]'), links=$$('.nav a');
+const onScroll=()=>{
+  const h=document.documentElement; $('#progress').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+  $('#totop').classList.toggle('show',h.scrollTop>800);
+  let cur=''; secs.forEach(s=>{if(s.getBoundingClientRect().top<120) cur=s.id});
+  links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+cur));
+};
+addEventListener('scroll',onScroll,{passive:true}); onScroll();
+})();
+</script>
+</body>
+</html>
